@@ -1,0 +1,10 @@
+{
+  "description": "Designed for European couples seeking a peaceful getaway, this landing page promotes a boutique hotel in Puerto Viejo, encouraging direct bookings through an elegant, nature-focused experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

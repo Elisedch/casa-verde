@@ -1,0 +1,702 @@
+[/workspaces/default/code/src/App.tsx#6c8b]
+1:import { useState } from 'react'
+2:
+3:// ── Icons ──────────────────────────────────────────────────────────────────
+4:const StarIcon = ({ filled = true }: { filled?: boolean }) => (
+5:  <svg width="14" height="14" viewBox="0 0 14 14" fill={filled ? '#C86F4A' : 'none'} stroke="#C86F4A" strokeWidth="1.2">
+6:    <path d="M7 1l1.545 3.13 3.455.503-2.5 2.437.59 3.44L7 8.885l-3.09 1.625.59-3.44L2 4.633l3.455-.503L7 1z" />
+7:  </svg>
+8:)
+9:
+10:const Stars = ({ count = 5 }: { count?: number }) => (
+11:  <div className="flex gap-0.5">
+12:    {Array.from({ length: count }).map((_, i) => <StarIcon key={i} />)}
+13:  </div>
+14:)
+15:
+16:const CheckIcon = () => (
+17:  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+18:    <circle cx="8" cy="8" r="7.5" stroke="#234D3C" />
+19:    <path d="M4.5 8l2.5 2.5 4-4" stroke="#234D3C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+20:  </svg>
+21:)
+22:
+23:const ChevronIcon = ({ open }: { open: boolean }) => (
+24:  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.25s ease' }}>
+25:    <path d="M5 7.5l5 5 5-5" stroke="#234D3C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+26:  </svg>
+27:)
+28:
+29:
+30:// ── PrimaryButton ──────────────────────────────────────────────────────────
+31:function PrimaryButton({ children, size = 'md', className = '' }: { children: React.ReactNode; size?: 'sm' | 'md' | 'lg'; className?: string }) {
+32:  const sizes = {
+33:    sm: 'px-5 py-2.5 text-sm',
+34:    md: 'px-7 py-3.5 text-sm',
+35:    lg: 'px-9 py-4 text-base',
+36:  }
+37:  return (
+38:    <button
+39:      className={`inline-flex items-center justify-center font-medium tracking-wide rounded-lg transition-all duration-200 cursor-pointer select-none ${sizes[size]} ${className}`}
+40:      style={{ backgroundColor: '#C86F4A', color: '#F7F3EA', fontFamily: 'Inter, sans-serif' }}
+41:      onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#b5613f')}
+42:      onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#C86F4A')}
+43:    >
+44:      {children}
+45:    </button>
+46:  )
+47:}
+48:
+49:// ── Navigation ─────────────────────────────────────────────────────────────
+50:function Navigation() {
+51:  return (
+52:    <nav className="fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'rgba(247,243,234,0.95)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(163,149,113,0.15)' }}>
+53:      <div className="max-w-[1440px] mx-auto px-12 h-[72px] flex items-center justify-between">
+54:        <a href="#" className="flex flex-col leading-none select-none">
+55:          <span className="font-serif text-2xl tracking-tight" style={{ color: '#234D3C' }}>Casa Verde</span>
+56:          <span className="text-xs tracking-widest uppercase" style={{ color: '#A8B8A0', fontFamily: 'Inter, sans-serif', fontSize: '9px', letterSpacing: '0.14em' }}>Puerto Viejo · Costa Rica</span>
+57:        </a>
+58:        <div className="flex items-center gap-8">
+59:          {['Chambres', 'Expérience', 'Localisation'].map(item => (
+60:            <a key={item} href={`#${item.toLowerCase().replace('é', 'e')}`} className="text-sm transition-colors duration-150" style={{ color: '#292D2A', fontFamily: 'Inter, sans-serif' }}
+61:              onMouseEnter={e => (e.currentTarget.style.color = '#234D3C')}
+62:              onMouseLeave={e => (e.currentTarget.style.color = '#292D2A')}
+63:            >{item}</a>
+64:          ))}
+65:          <PrimaryButton size="sm">Vérifier les disponibilités</PrimaryButton>
+66:        </div>
+67:      </div>
+68:    </nav>
+69:  )
+70:}
+71:
+72:// ── Hero ───────────────────────────────────────────────────────────────────
+73:function Hero() {
+74:  return (
+75:    <section className="max-w-[1440px] mx-auto px-12 pt-[72px]" style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1fr 1fr', alignItems: 'center', gap: '64px' }}>
+76:      <div className="py-20">
+77:        <div className="flex items-center gap-2 mb-8">
+78:          <div className="w-6 h-px" style={{ backgroundColor: '#C86F4A' }} />
+79:          <span className="text-xs tracking-widest uppercase" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.18em' }}>Hôtel de charme</span>
+80:        </div>
+81:        <h1 className="font-serif mb-6 leading-tight" style={{ fontSize: 'clamp(38px, 3.2vw, 56px)', color: '#234D3C', lineHeight: 1.1 }}>
+82:          Un hôtel paisible<br />au cœur de la nature<br />à Puerto Viejo
+83:        </h1>
+84:        <p className="mb-10 leading-relaxed" style={{ fontSize: '17px', color: '#4a5148', fontFamily: 'Inter, sans-serif', maxWidth: '440px', lineHeight: 1.7 }}>
+85:          Profitez de chambres confortables, d'un petit-déjeuner inclus et de la plage à quelques minutes, au cœur d'un environnement tropical.
+86:        </p>
+87:        <PrimaryButton size="lg">Vérifier les disponibilités</PrimaryButton>
+88:      </div>
+89:      <div className="py-12 h-full flex items-center">
+90:        <div className="relative w-full" style={{ height: 'min(680px, 80vh)' }}>
+91:          <img
+92:            src="https://images.unsplash.com/photo-1780283574760-e8d7fd944da5?w=900&h=1100&fit=crop&auto=format"
+93:            alt="Jardin tropical luxuriant de Casa Verde avec piscine"
+94:            className="w-full h-full object-cover"
+95:            style={{ borderRadius: '16px', objectPosition: 'center' }}
+96:          />
+97:          <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl" style={{ backgroundColor: 'rgba(247,243,234,0.93)', backdropFilter: 'blur(10px)' }}>
+98:            <div className="flex items-center gap-3">
+99:              <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#234D3C' }}>
+100:                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9a7 7 0 1014 0A7 7 0 002 9z" stroke="#F7F3EA" strokeWidth="1.2" /><path d="M9 5v4l2.5 2.5" stroke="#F7F3EA" strokeWidth="1.2" strokeLinecap="round" /></svg>
+101:              </div>
+102:              <div>
+103:                <div className="text-xs font-medium" style={{ color: '#234D3C', fontFamily: 'Inter, sans-serif' }}>Petit-déjeuner inclus</div>
+104:                <div className="text-xs" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>Servi chaque matin 7h–10h</div>
+105:              </div>
+106:              <div className="ml-auto text-right">
+107:                <div className="text-xs font-medium" style={{ color: '#234D3C', fontFamily: 'Inter, sans-serif' }}>À partir de</div>
+108:                <div className="font-serif" style={{ fontSize: '22px', color: '#C86F4A' }}>75 €<span style={{ fontSize: '12px', color: '#6b7169', fontFamily: 'Inter, sans-serif' }}> / nuit</span></div>
+109:              </div>
+110:            </div>
+111:          </div>
+112:        </div>
+113:      </div>
+114:    </section>
+115:  )
+116:}
+117:
+118:// ── Trust Bar ──────────────────────────────────────────────────────────────
+119:function TrustBar() {
+120:  return (
+121:    <div style={{ backgroundColor: '#234D3C' }}>
+122:      <div className="max-w-[1440px] mx-auto px-12 py-6">
+123:        <div className="flex items-center justify-center gap-0" style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr auto 1fr' }}>
+124:          {[
+125:            { icon: '★', label: '4,8/5 — 320 avis Google', sub: 'Excellente satisfaction' },
+126:            null,
+127:            { icon: '〰', label: 'Plage à 200 m', sub: 'Accès à pied direct' },
+128:            null,
+129:            { icon: '☕', label: 'Petit-déjeuner inclus', sub: 'Chaque matin, 7h–10h' },
+130:          ].map((item, i) => item === null ? (
+131:            <div key={i} className="w-px h-8 mx-auto" style={{ backgroundColor: 'rgba(168,184,160,0.3)' }} />
+132:          ) : (
+133:            <div key={i} className="flex items-center gap-3 justify-center">
+134:              <div>
+135:                <p className="text-sm font-medium" style={{ color: '#F7F3EA', fontFamily: 'Inter, sans-serif' }}>{item.label}</p>
+136:                <p className="text-xs" style={{ color: '#A8B8A0', fontFamily: 'Inter, sans-serif' }}>{item.sub}</p>
+137:              </div>
+138:            </div>
+139:          ))}
+140:        </div>
+141:      </div>
+142:    </div>
+143:  )
+144:}
+145:
+146:// ── Benefit Card ───────────────────────────────────────────────────────────
+147:function BenefitCard({ img, alt, title, text }: { img: string; alt: string; title: string; text: string }) {
+148:  return (
+149:    <div className="flex flex-col overflow-hidden" style={{ borderRadius: '12px', backgroundColor: '#fff', boxShadow: '0 2px 16px rgba(35,77,60,0.07)' }}>
+150:      <div className="overflow-hidden" style={{ height: '240px', backgroundColor: '#A8B8A0' }}>
+151:        <img src={img} alt={alt} className="w-full h-full object-cover transition-transform duration-500" style={{ objectPosition: 'center' }}
+152:          onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.04)')}
+153:          onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')} />
+154:      </div>
+155:      <div className="p-7">
+156:        <h3 className="font-serif mb-3" style={{ fontSize: '22px', color: '#234D3C', lineHeight: 1.2 }}>{title}</h3>
+157:        <p className="text-sm leading-relaxed" style={{ color: '#4a5148', fontFamily: 'Inter, sans-serif', lineHeight: 1.7 }}>{text}</p>
+158:      </div>
+159:    </div>
+160:  )
+161:}
+162:
+163:// ── Experience Section ─────────────────────────────────────────────────────
+164:function Experience() {
+165:  return (
+166:    <section id="experience" className="max-w-[1440px] mx-auto px-12 py-24">
+167:      <div className="text-center mb-14">
+168:        <p className="text-xs tracking-widest uppercase mb-3" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.18em' }}>L'expérience</p>
+169:        <h2 className="font-serif mb-4" style={{ fontSize: 'clamp(30px, 2.5vw, 42px)', color: '#234D3C' }}>Votre séjour à Casa Verde</h2>
+170:        <p className="mx-auto text-base leading-relaxed" style={{ color: '#4a5148', fontFamily: 'Inter, sans-serif', maxWidth: '520px', lineHeight: 1.7 }}>
+171:          Un environnement pensé pour profiter pleinement de Puerto Viejo
+172:        </p>
+173:      </div>
+174:      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '28px' }}>
+175:        <BenefitCard
+176:          img="https://images.unsplash.com/photo-1730660338791-8d63548efc75?w=700&h=480&fit=crop&auto=format"
+177:          alt="Jardin tropical de Casa Verde"
+178:          title="Réveillez-vous au cœur de la nature"
+179:          text="Profitez du calme de notre jardin tropical de 2 000 m², habité d'oiseaux et de végétation luxuriante."
+180:        />
+181:        <BenefitCard
+182:          img="https://images.unsplash.com/photo-1728050829024-8113f4cd85ec?w=700&h=480&fit=crop&auto=format"
+183:          alt="Petit-déjeuner tropical inclus"
+184:          title="Commencez la journée en douceur"
+185:          text="Profitez chaque matin d'un petit-déjeuner inclus avant de découvrir Puerto Viejo à votre rythme."
+186:        />
+187:        <BenefitCard
+188:          img="https://images.unsplash.com/photo-1553391098-1080b545818e?w=700&h=480&fit=crop&auto=format"
+189:          alt="Plage des Caraïbes à quelques minutes"
+190:          title="La plage à quelques pas"
+191:          text="Rejoignez la plage en quelques minutes à pied, sans voiture ni transport. L'accès le plus simple."
+192:        />
+193:      </div>
+194:    </section>
+195:  )
+196:}
+197:
+198:// ── Room Card ──────────────────────────────────────────────────────────────
+199:function RoomCard({ img, alt, name, price, features, highlighted = false }: {
+200:  img: string; alt: string; name: string; price: number; features: string[]; highlighted?: boolean
+201:}) {
+202:  return (
+203:    <div
+204:      className="flex flex-col overflow-hidden relative"
+205:      style={{
+206:        borderRadius: '14px',
+207:        border: highlighted ? '1.5px solid #234D3C' : '1.5px solid rgba(163,149,113,0.25)',
+208:        backgroundColor: highlighted ? '#234D3C' : '#fff',
+209:        boxShadow: highlighted ? '0 8px 40px rgba(35,77,60,0.18)' : '0 2px 16px rgba(35,77,60,0.06)',
+210:        transform: highlighted ? 'translateY(-8px)' : 'none',
+211:      }}
+212:    >
+213:      {highlighted && (
+214:        <div className="absolute top-4 right-4 z-10 px-3 py-1 text-xs font-medium rounded-full" style={{ backgroundColor: '#C86F4A', color: '#F7F3EA', fontFamily: 'Inter, sans-serif', letterSpacing: '0.04em' }}>
+215:          Populaire
+216:        </div>
+217:      )}
+218:      <div style={{ height: '260px', backgroundColor: '#A8B8A0', overflow: 'hidden' }}>
+219:        <img src={img} alt={alt} className="w-full h-full object-cover" />
+220:      </div>
+221:      <div className="p-7 flex flex-col flex-1">
+222:        <div className="flex items-start justify-between mb-6">
+223:          <h3 className="font-serif" style={{ fontSize: '24px', color: highlighted ? '#F7F3EA' : '#234D3C', lineHeight: 1.1 }}>{name}</h3>
+224:          <div className="text-right">
+225:            <div className="text-xs mb-0.5" style={{ color: highlighted ? '#A8B8A0' : '#6b7169', fontFamily: 'Inter, sans-serif' }}>À partir de</div>
+226:            <div className="font-serif" style={{ fontSize: '28px', color: '#C86F4A', lineHeight: 1 }}>{price} €<span style={{ fontSize: '12px', color: highlighted ? '#A8B8A0' : '#6b7169', fontFamily: 'Inter, sans-serif' }}> /nuit</span></div>
+227:          </div>
+228:        </div>
+229:        <ul className="flex flex-col gap-2.5 mb-8 flex-1">
+230:          {features.map((f, i) => (
+231:            <li key={i} className="flex items-center gap-2.5">
+232:              <div className="shrink-0">
+233:                {highlighted
+234:                  ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#A8B8A0" /><path d="M4.5 8l2.5 2.5 4-4" stroke="#A8B8A0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+235:                  : <CheckIcon />
+236:                }
+237:              </div>
+238:              <span className="text-sm" style={{ color: highlighted ? '#c8d4c2' : '#4a5148', fontFamily: 'Inter, sans-serif' }}>{f}</span>
+239:            </li>
+240:          ))}
+241:        </ul>
+242:        <button
+243:          className="w-full py-3.5 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer"
+244:          style={{
+245:            backgroundColor: highlighted ? '#C86F4A' : 'transparent',
+246:            color: highlighted ? '#F7F3EA' : '#234D3C',
+247:            border: highlighted ? 'none' : '1.5px solid #234D3C',
+248:            fontFamily: 'Inter, sans-serif',
+249:          }}
+250:          onMouseEnter={e => {
+251:            if (highlighted) e.currentTarget.style.backgroundColor = '#b5613f'
+252:            else { e.currentTarget.style.backgroundColor = '#234D3C'; e.currentTarget.style.color = '#F7F3EA' }
+253:          }}
+254:          onMouseLeave={e => {
+255:            if (highlighted) e.currentTarget.style.backgroundColor = '#C86F4A'
+256:            else { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#234D3C' }
+257:          }}
+258:        >
+259:          Vérifier les disponibilités
+260:        </button>
+261:      </div>
+262:    </div>
+263:  )
+264:}
+265:
+266:// ── Rooms Section ──────────────────────────────────────────────────────────
+267:function Rooms() {
+268:  return (
+269:    <section id="chambres" style={{ backgroundColor: '#F0EBE0' }}>
+270:      <div className="max-w-[1440px] mx-auto px-12 py-24">
+271:        <div className="text-center mb-16">
+272:          <p className="text-xs tracking-widest uppercase mb-3" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.18em' }}>Hébergements</p>
+273:          <h2 className="font-serif mb-4" style={{ fontSize: 'clamp(30px, 2.5vw, 42px)', color: '#234D3C' }}>Nos chambres</h2>
+274:          <p className="mx-auto" style={{ color: '#4a5148', fontFamily: 'Inter, sans-serif', maxWidth: '420px', lineHeight: 1.7 }}>
+275:            Trouvez la chambre qui vous correspond
+276:          </p>
+277:        </div>
+278:        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '28px', alignItems: 'start' }}>
+279:          <RoomCard
+280:            img="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700&h=520&fit=crop&auto=format"
+281:            alt="Chambre Jungle avec vue sur jardin"
+282:            name="Chambre Jungle"
+283:            price={75}
+284:            features={['2 personnes', 'Lit queen-size', 'Terrasse sur jardin', 'Climatisation']}
+285:          />
+286:          <RoomCard
+287:            img="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&h=520&fit=crop&auto=format"
+288:            alt="Chambre Tropicale confortable"
+289:            name="Chambre Tropicale"
+290:            price={95}
+291:            features={['2 personnes', 'Lit king-size', 'Terrasse privée', 'Vue jardin', 'Climatisation', 'Petit réfrigérateur']}
+292:            highlighted
+293:          />
+294:          <RoomCard
+295:            img="https://images.unsplash.com/photo-1576354302919-96748cb8299e?w=700&h=520&fit=crop&auto=format"
+296:            alt="Suite Verde spacieuse"
+297:            name="Suite Verde"
+298:            price={125}
+299:            features={['2 personnes', 'Lit king-size', 'Grande terrasse', 'Coin salon', 'Vue jardin', 'Climatisation', 'Réfrigérateur']}
+300:          />
+301:        </div>
+302:      </div>
+303:    </section>
+304:  )
+305:}
+306:
+307:// ── Review Card ────────────────────────────────────────────────────────────
+308:function ReviewCard({ text, author, country }: { text: string; author: string; country: string }) {
+309:  return (
+310:    <div className="p-10" style={{ backgroundColor: '#fff', borderRadius: '14px', border: '1px solid rgba(163,149,113,0.2)', boxShadow: '0 2px 20px rgba(35,77,60,0.06)' }}>
+311:      <Stars />
+312:      <blockquote className="my-6 leading-relaxed font-serif" style={{ fontSize: '20px', color: '#292D2A', lineHeight: 1.5, fontStyle: 'italic' }}>
+313:        "{text}"
+314:      </blockquote>
+315:      <div className="flex items-center gap-3">
+316:        <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium" style={{ backgroundColor: '#A8B8A0', color: '#234D3C', fontFamily: 'Inter, sans-serif' }}>
+317:          {author[0]}
+318:        </div>
+319:        <div>
+320:          <div className="text-sm font-medium" style={{ color: '#292D2A', fontFamily: 'Inter, sans-serif' }}>{author}</div>
+321:          <div className="text-xs" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>{country}</div>
+322:        </div>
+323:        <div className="ml-auto text-xs px-3 py-1 rounded-full" style={{ backgroundColor: '#F0EBE0', color: '#234D3C', fontFamily: 'Inter, sans-serif' }}>
+324:          Google Avis ✓
+325:        </div>
+326:      </div>
+327:    </div>
+328:  )
+329:}
+330:
+331:// ── Social Proof ───────────────────────────────────────────────────────────
+332:function SocialProof() {
+333:  return (
+334:    <section style={{ backgroundColor: '#F7F3EA' }}>
+335:      <div className="max-w-[1440px] mx-auto px-12 py-24">
+336:        <div className="text-center mb-14">
+337:          <p className="text-xs tracking-widest uppercase mb-3" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.18em' }}>Avis clients</p>
+338:          <h2 className="font-serif mb-5" style={{ fontSize: 'clamp(28px, 2.5vw, 40px)', color: '#234D3C' }}>Ce sont nos clients<br />qui en parlent le mieux</h2>
+339:          <div className="flex items-center justify-center gap-3">
+340:            <Stars />
+341:            <span className="font-serif text-2xl" style={{ color: '#234D3C' }}>4,8/5</span>
+342:            <span className="text-sm" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>basé sur 320 avis</span>
+343:          </div>
+344:        </div>
+345:        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
+346:          <ReviewCard
+347:            text="Hôtel magnifique. Nous avons adoré le jardin et avons même vu des toucans depuis notre terrasse. Personnel très sympathique."
+348:            author="Marie"
+349:            country="France"
+350:          />
+351:          <ReviewCard
+352:            text="Très calme malgré la proximité de Puerto Viejo. Nous allions à la plage à pied tous les matins. Chambre propre et confortable."
+353:            author="Thomas"
+354:            country="Allemagne"
+355:          />
+356:        </div>
+357:      </div>
+358:    </section>
+359:  )
+360:}
+361:
+362:// ── Location Info ──────────────────────────────────────────────────────────
+363:const WalkIcon = () => (
+364:  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+365:    <circle cx="8" cy="3" r="1.5" fill="#234D3C" />
+366:    <path d="M8 5v4l-2 3M8 9l2 3" stroke="#234D3C" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+367:    <path d="M5.5 8H10" stroke="#234D3C" strokeWidth="1.3" strokeLinecap="round" />
+368:  </svg>
+369:)
+370:
+371:const PinSmIcon = ({ color = '#C86F4A' }: { color?: string }) => (
+372:  <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+373:    <path d="M7 1a5 5 0 010 10C4 8 2 6.5 2 6a5 5 0 015-5z" fill={color} opacity="0.15" stroke={color} strokeWidth="1.2" />
+374:    <circle cx="7" cy="6" r="1.5" fill={color} />
+375:  </svg>
+376:)
+377:
+378:function LocationInfo() {
+379:  const walking = [
+380:    { place: 'Plage', dist: '200 m', note: 'accès direct à pied' },
+381:    { place: 'Restaurants', dist: '< 10 min', note: 'variété de cuisines' },
+382:    { place: 'Commerces', dist: 'à proximité', note: 'épicerie, pharmacie' },
+383:  ]
+384:  const attractions = [
+385:    { place: 'Centre de Puerto Viejo', dist: '1,5 km' },
+386:    { place: 'Jaguar Rescue Center', dist: '4 km' },
+387:    { place: 'Parc national de Cahuita', dist: '17 km' },
+388:  ]
+389:  return (
+390:    <div className="flex flex-col gap-10">
+391:      {/* Walking distance block */}
+392:      <div>
+393:        <div className="flex items-center gap-2.5 mb-6">
+394:          <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: '#234D3C' }}>
+395:            <WalkIcon />
+396:          </div>
+397:          <div>
+398:            <div className="text-xs font-semibold tracking-widest uppercase" style={{ color: '#234D3C', fontFamily: 'Inter, sans-serif', letterSpacing: '0.12em' }}>À pied depuis l'hôtel</div>
+399:            <div className="text-xs" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>Sans voiture ni transport</div>
+400:          </div>
+401:        </div>
+402:        <div className="flex flex-col gap-2">
+403:          {walking.map(({ place, dist, note }) => (
+404:            <div key={place} className="flex items-center gap-4 px-4 py-3.5 rounded-xl" style={{ backgroundColor: 'rgba(247,243,234,0.7)', border: '1px solid rgba(163,149,113,0.2)' }}>
+405:              <PinSmIcon color="#234D3C" />
+406:              <div className="flex-1">
+407:                <span className="text-sm font-medium" style={{ color: '#292D2A', fontFamily: 'Inter, sans-serif' }}>{place}</span>
+408:                <span className="text-xs ml-2" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>{note}</span>
+409:              </div>
+410:              <span className="text-sm font-semibold tabular-nums" style={{ color: '#234D3C', fontFamily: 'Inter, sans-serif', minWidth: '60px', textAlign: 'right' }}>{dist}</span>
+411:            </div>
+412:          ))}
+413:        </div>
+414:      </div>
+415:
+416:      {/* Attractions block */}
+417:      <div>
+418:        <div className="flex items-center gap-2.5 mb-6">
+419:          <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(200,111,74,0.12)' }}>
+420:            <PinSmIcon color="#C86F4A" />
+421:          </div>
+422:          <div>
+423:            <div className="text-xs font-semibold tracking-widest uppercase" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.12em' }}>Attractions proches</div>
+424:            <div className="text-xs" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>Accessibles facilement</div>
+425:          </div>
+426:        </div>
+427:        <div className="flex flex-col gap-2">
+428:          {attractions.map(({ place, dist }) => (
+429:            <div key={place} className="flex items-center gap-4 px-4 py-3.5 rounded-xl" style={{ backgroundColor: 'rgba(247,243,234,0.7)', border: '1px solid rgba(163,149,113,0.2)' }}>
+430:              <PinSmIcon color="#C86F4A" />
+431:              <span className="flex-1 text-sm" style={{ color: '#292D2A', fontFamily: 'Inter, sans-serif' }}>{place}</span>
+432:              <span className="text-sm font-semibold tabular-nums" style={{ color: '#4a5148', fontFamily: 'Inter, sans-serif', minWidth: '50px', textAlign: 'right' }}>{dist}</span>
+433:            </div>
+434:          ))}
+435:        </div>
+436:      </div>
+437:    </div>
+438:  )
+439:}
+440:
+441:// ── Location Map (stylized SVG) ────────────────────────────────────────────
+442:function MapArea() {
+443:  const pois = [
+444:    { x: 52, y: 52, label: 'Casa Verde', primary: true },
+445:    { x: 52, y: 25, label: 'Plage — 200m', primary: false },
+446:    { x: 72, y: 48, label: 'Restaurants', primary: false },
+447:    { x: 38, y: 70, label: 'Centre Puerto Viejo — 1,5km', primary: false },
+448:    { x: 20, y: 60, label: 'Jaguar Rescue — 4km', primary: false },
+449:  ]
+450:  return (
+451:    <div className="relative w-full h-full rounded-2xl overflow-hidden" style={{ backgroundColor: '#D4E3D0', minHeight: '440px' }}>
+452:      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+453:        {/* Ocean */}
+454:        <rect x="0" y="0" width="100" height="22" fill="#B8D4E0" opacity="0.7" />
+455:        {/* Beach strip */}
+456:        <rect x="0" y="20" width="100" height="4" fill="#DCC9A3" opacity="0.8" />
+457:        {/* Vegetation fill */}
+458:        <rect x="0" y="24" width="100" height="76" fill="#C2D4BC" />
+459:        {/* Road */}
+460:        <rect x="46" y="24" width="2.5" height="76" fill="#E8E0D0" opacity="0.9" />
+461:        <rect x="0" y="57" width="100" height="2" fill="#E8E0D0" opacity="0.7" />
+462:        {/* Tree patches */}
+463:        {[[15,35],[30,42],[65,30],[78,50],[20,75],[60,65],[10,55]].map(([cx,cy], i) => (
+464:          <circle key={i} cx={cx} cy={cy} r="6" fill="#A8C4A0" opacity="0.5" />
+465:        ))}
+466:        {/* Water label */}
+467:        <text x="50" y="14" textAnchor="middle" fontSize="4" fill="#5B8FA8" fontFamily="Inter, sans-serif" opacity="0.8">Mer des Caraïbes</text>
+468:        {/* POI dots */}
+469:        {pois.map((p, i) => (
+470:          <g key={i}>
+471:            <circle cx={p.x} cy={p.y} r={p.primary ? 3.5 : 2.2} fill={p.primary ? '#C86F4A' : '#234D3C'} />
+472:            {p.primary && <circle cx={p.x} cy={p.y} r="5.5" fill="#C86F4A" opacity="0.2" />}
+473:          </g>
+474:        ))}
+475:      </svg>
+476:      {/* Labels */}
+477:      {pois.map((p, i) => (
+478:        <div key={i} className="absolute flex items-center gap-1.5 pointer-events-none"
+479:          style={{ left: `calc(${p.x}% + ${p.primary ? 8 : 6}px)`, top: `calc(${p.y}% - 8px)` }}>
+480:          <span className="text-xs font-medium px-2 py-0.5 rounded-full whitespace-nowrap"
+481:            style={{ backgroundColor: p.primary ? '#C86F4A' : 'rgba(247,243,234,0.95)', color: p.primary ? '#fff' : '#234D3C', fontFamily: 'Inter, sans-serif', fontSize: p.primary ? '11px' : '10px', boxShadow: '0 1px 4px rgba(0,0,0,0.12)' }}>
+482:            {p.label}
+483:          </span>
+484:        </div>
+485:      ))}
+486:    </div>
+487:  )
+488:}
+489:
+490:// ── Location Section ───────────────────────────────────────────────────────
+491:function Location() {
+492:  return (
+493:    <section id="localisation" style={{ backgroundColor: '#F0EBE0' }}>
+494:      <div className="max-w-[1440px] mx-auto px-12 py-24">
+495:        <div className="text-center mb-14">
+496:          <p className="text-xs tracking-widest uppercase mb-3" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.18em' }}>Localisation</p>
+497:          <h2 className="font-serif" style={{ fontSize: 'clamp(28px, 2.5vw, 40px)', color: '#234D3C' }}>Profitez de Puerto Viejo à pied</h2>
+498:        </div>
+499:        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '64px', alignItems: 'start' }}>
+500:          <LocationInfo />
+501:          <MapArea />
+502:        </div>
+503:      </div>
+504:    </section>
+505:  )
+506:}
+507:
+508:// ── FAQ ────────────────────────────────────────────────────────────────────
+509:const faqs = [
+510:  {
+511:    q: 'À quelle heure sont le check-in et le check-out ?',
+512:    a: 'L\'accueil s\'effectue à partir de 14h00. Le départ est à 11h00. En cas de demande spéciale, nous ferons notre possible pour vous accommoder sous réserve de disponibilité.',
+513:  },
+514:  {
+515:    q: 'L\'hôtel dispose-t-il d\'un parking ?',
+516:    a: 'Oui, Casa Verde dispose d\'un parking privé et sécurisé à disposition des clients, sans frais supplémentaires.',
+517:  },
+518:  {
+519:    q: 'Peut-on annuler gratuitement ?',
+520:    a: 'Les réservations peuvent être annulées gratuitement jusqu\'à 72h avant l\'arrivée. Au-delà, la première nuit est facturée. Consultez les conditions au moment de la réservation.',
+521:  },
+522:  {
+523:    q: 'Acceptez-vous les animaux ?',
+524:    a: 'Nous ne sommes malheureusement pas en mesure d\'accueillir les animaux domestiques pour assurer le confort de l\'ensemble de nos clients.',
+525:  },
+526:  {
+527:    q: 'Proposez-vous un transfert depuis l\'aéroport ?',
+528:    a: 'Oui, nous proposons un service de transfert depuis l\'aéroport de San José (SJO) et de Limón sur réservation. Contactez-nous pour plus d\'informations et les tarifs.',
+529:  },
+530:]
+531:
+532:function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
+533:  const [open, setOpen] = useState(false)
+534:  return (
+535:    <div style={{ borderBottom: '1px solid rgba(163,149,113,0.22)' }}>
+536:      <button
+537:        className="w-full flex items-center justify-between py-5 text-left cursor-pointer group"
+538:        onClick={() => setOpen(!open)}
+539:      >
+540:        <div className="flex items-center gap-4 pr-6">
+541:          <span className="font-serif shrink-0 w-6 text-right" style={{ fontSize: '14px', color: '#A8B8A0' }}>
+542:            {String(index + 1).padStart(2, '0')}
+543:          </span>
+544:          <span className="text-base" style={{ color: open ? '#234D3C' : '#292D2A', fontFamily: 'Inter, sans-serif', fontWeight: 450, transition: 'color 0.2s' }}>{q}</span>
+545:        </div>
+546:        <div className="shrink-0" style={{ color: '#234D3C' }}>
+547:          <ChevronIcon open={open} />
+548:        </div>
+549:      </button>
+550:      <div style={{ overflow: 'hidden', maxHeight: open ? '220px' : '0', transition: 'max-height 0.3s ease' }}>
+551:        <p className="pb-5 pl-10 text-sm leading-relaxed" style={{ color: '#4a5148', fontFamily: 'Inter, sans-serif', lineHeight: 1.75 }}>{a}</p>
+552:      </div>
+553:    </div>
+554:  )
+555:}
+556:
+557:function FAQ() {
+558:  return (
+559:    <section style={{ backgroundColor: '#EDE8DC' }}>
+560:      <div className="max-w-[1440px] mx-auto px-12 py-24">
+561:        <div style={{ display: 'grid', gridTemplateColumns: '5fr 8fr', gap: '96px', alignItems: 'start' }}>
+562:          {/* Left: intro */}
+563:          <div className="sticky top-28">
+564:            <p className="text-xs tracking-widest uppercase mb-4" style={{ color: '#C86F4A', fontFamily: 'Inter, sans-serif', letterSpacing: '0.18em' }}>Informations pratiques</p>
+565:            <h2 className="font-serif mb-5" style={{ fontSize: 'clamp(26px, 2vw, 38px)', color: '#234D3C', lineHeight: 1.15 }}>Questions fréquentes</h2>
+566:            <p className="text-sm leading-relaxed mb-8" style={{ color: '#4a5148', fontFamily: 'Inter, sans-serif', lineHeight: 1.75, maxWidth: '260px' }}>
+567:              Tout ce qu'il faut savoir avant votre arrivée à Casa Verde.
+568:            </p>
+569:            <div className="p-5 rounded-xl" style={{ backgroundColor: 'rgba(35,77,60,0.06)', border: '1px solid rgba(35,77,60,0.1)' }}>
+570:              <p className="text-xs font-medium mb-2" style={{ color: '#234D3C', fontFamily: 'Inter, sans-serif', letterSpacing: '0.04em' }}>Une autre question ?</p>
+571:              <a href="mailto:info@casaverde.cr" className="text-sm font-medium" style={{ color: '#234D3C', fontFamily: 'Inter, sans-serif', borderBottom: '1px solid rgba(35,77,60,0.4)', paddingBottom: '1px' }}>
+572:                info@casaverde.cr
+573:              </a>
+574:              <p className="text-xs mt-3" style={{ color: '#6b7169', fontFamily: 'Inter, sans-serif' }}>Réponse sous 24h · En français</p>
+575:            </div>
+576:          </div>
+577:
+578:          {/* Right: accordion */}
+579:          <div className="pt-1">
+580:            {faqs.map((f, i) => <FaqItem key={i} q={f.q} a={f.a} index={i} />)}
+581:          </div>
+582:        </div>
+583:      </div>
+584:    </section>
+585:  )
+586:}
+587:
+588:// ── Final CTA ──────────────────────────────────────────────────────────────
+589:function FinalCTA() {
+590:  return (
+591:    <section className="relative overflow-hidden" style={{ minHeight: '560px' }}>
+592:      {/* Background photo */}
+593:      <img
+594:        src="https://images.unsplash.com/photo-1757840354321-3a01f1ea0843?w=1800&h=900&fit=crop&auto=format&q=85"
+595:        alt="Entrée de Casa Verde entourée de végétation tropicale"
+596:        className="absolute inset-0 w-full h-full object-cover"
+597:        style={{ objectPosition: 'center 60%' }}
+598:      />
+599:      {/* Layered overlay: subtle darkening toward center for text legibility, forest green tint */}
+600:      <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(20,50,36,0.72) 0%, rgba(20,50,36,0.58) 50%, rgba(20,50,36,0.72) 100%)' }} />
+601:      {/* Soft vignette */}
+602:      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 30%, rgba(10,30,22,0.45) 100%)' }} />
+603:
+604:      {/* Content */}
+605:      <div className="relative max-w-[1440px] mx-auto px-12 flex flex-col items-center justify-center text-center" style={{ minHeight: '560px', paddingTop: '80px', paddingBottom: '80px' }}>
+606:        <div className="w-12 h-px mb-8 mx-auto" style={{ backgroundColor: '#C86F4A' }} />
+607:        <h2 className="font-serif mb-6" style={{ fontSize: 'clamp(34px, 3.2vw, 56px)', color: '#F7F3EA', lineHeight: 1.1, maxWidth: '620px' }}>
+608:          Un séjour paisible<br />à Puerto Viejo
+609:        </h2>
+610:        <p className="mb-10 leading-relaxed" style={{ fontSize: '17px', color: 'rgba(247,243,234,0.78)', fontFamily: 'Inter, sans-serif', lineHeight: 1.75, maxWidth: '460px' }}>
+611:          Profitez du calme, de la nature et de la plage pour découvrir Puerto Viejo à votre rythme.
+612:        </p>
+613:        <PrimaryButton size="lg">Vérifier les disponibilités</PrimaryButton>
+614:        <p className="mt-7 text-xs tracking-wide" style={{ color: 'rgba(168,184,160,0.8)', fontFamily: 'Inter, sans-serif', letterSpacing: '0.06em' }}>
+615:          Annulation gratuite · Meilleur tarif garanti en direct
+616:        </p>
+617:      </div>
+618:    </section>
+619:  )
+620:}
+621:
+622:// ── Footer ─────────────────────────────────────────────────────────────────
+623:function Footer() {
+624:  return (
+625:    <footer style={{ backgroundColor: '#1a3a2d', borderTop: '1px solid rgba(168,184,160,0.1)' }}>
+626:      <div className="max-w-[1440px] mx-auto px-12 py-12">
+627:        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr', gap: '48px' }}>
+628:          <div>
+629:            <div className="font-serif text-xl mb-1" style={{ color: '#F7F3EA' }}>Casa Verde</div>
+630:            <div className="text-xs mb-5" style={{ color: '#A8B8A0', fontFamily: 'Inter, sans-serif', letterSpacing: '0.08em' }}>Puerto Viejo · Costa Rica</div>
+631:            <p className="text-sm leading-relaxed mb-5" style={{ color: '#6b8878', fontFamily: 'Inter, sans-serif' }}>
+632:              Hôtel de charme entouré de nature tropicale, à deux pas de la plage caribéenne.
+633:            </p>
+634:            <div className="flex gap-3">
+635:              {['ig', 'fb', 'wa'].map(s => (
+636:                <a key={s} href="#" className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-medium transition-colors duration-150"
+637:                  style={{ backgroundColor: 'rgba(168,184,160,0.15)', color: '#A8B8A0', fontFamily: 'Inter, sans-serif' }}
+638:                  onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(168,184,160,0.3)')}
+639:                  onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'rgba(168,184,160,0.15)')}>
+640:                  {s === 'ig' ? '◻' : s === 'fb' ? 'f' : 'w'}
+641:                </a>
+642:              ))}
+643:            </div>
+644:          </div>
+645:          <div>
+646:            <div className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: '#A8B8A0', fontFamily: 'Inter, sans-serif', letterSpacing: '0.12em' }}>Hébergement</div>
+647:            {['Chambre Jungle', 'Chambre Tropicale', 'Suite Verde'].map(r => (
+648:              <a key={r} href="#chambres" className="block text-sm mb-3 transition-colors" style={{ color: '#6b8878', fontFamily: 'Inter, sans-serif' }}
+649:                onMouseEnter={e => (e.currentTarget.style.color = '#F7F3EA')}
+650:                onMouseLeave={e => (e.currentTarget.style.color = '#6b8878')}>{r}</a>
+651:            ))}
+652:          </div>
+653:          <div>
+654:            <div className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: '#A8B8A0', fontFamily: 'Inter, sans-serif', letterSpacing: '0.12em' }}>L'hôtel</div>
+655:            {['Expérience', 'Localisation', 'FAQ', 'Contact'].map(r => (
+656:              <a key={r} href="#" className="block text-sm mb-3 transition-colors" style={{ color: '#6b8878', fontFamily: 'Inter, sans-serif' }}
+657:                onMouseEnter={e => (e.currentTarget.style.color = '#F7F3EA')}
+658:                onMouseLeave={e => (e.currentTarget.style.color = '#6b8878')}>{r}</a>
+659:            ))}
+660:          </div>
+661:          <div>
+662:            <div className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: '#A8B8A0', fontFamily: 'Inter, sans-serif', letterSpacing: '0.12em' }}>Contact</div>
+663:            <p className="text-sm mb-2" style={{ color: '#6b8878', fontFamily: 'Inter, sans-serif' }}>info@casaverde.cr</p>
+664:            <p className="text-sm mb-2" style={{ color: '#6b8878', fontFamily: 'Inter, sans-serif' }}>+506 2750 0000</p>
+665:            <p className="text-sm" style={{ color: '#6b8878', fontFamily: 'Inter, sans-serif' }}>Puerto Viejo de Talamanca<br />Limón, Costa Rica</p>
+666:          </div>
+667:        </div>
+668:        <div className="mt-12 pt-6 flex items-center justify-between" style={{ borderTop: '1px solid rgba(168,184,160,0.1)' }}>
+669:          <p className="text-xs" style={{ color: '#3d5e4e', fontFamily: 'Inter, sans-serif' }}>© 2025 Casa Verde · Puerto Viejo, Costa Rica</p>
+670:          <div className="flex gap-6">
+671:            {['Politique de confidentialité', 'Mentions légales', 'CGV'].map(l => (
+672:              <a key={l} href="#" className="text-xs transition-colors" style={{ color: '#3d5e4e', fontFamily: 'Inter, sans-serif' }}
+673:                onMouseEnter={e => (e.currentTarget.style.color = '#A8B8A0')}
+674:                onMouseLeave={e => (e.currentTarget.style.color = '#3d5e4e')}>{l}</a>
+675:            ))}
+676:          </div>
+677:        </div>
+678:      </div>
+679:    </footer>
+680:  )
+681:}
+682:
+683:// ── App ────────────────────────────────────────────────────────────────────
+684:export default function App() {
+685:  return (
+686:    <div style={{ backgroundColor: '#F7F3EA' }}>
+687:      <Navigation />
+688:      <Hero />
+689:      <TrustBar />
+690:      <Experience />
+691:      <Rooms />
+692:      <SocialProof />
+693:      <Location />
+694:      <FAQ />
+695:      <FinalCTA />
+696:      <Footer />
+697:    </div>
+698:  )
+699:}
+
+(End of file — 699 lines.)

@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #234D3C;
+  --color-cream: #F7F3EA;
+  --color-sage: #A8B8A0;
+  --color-sand: #DCC9A3;
+  --color-terra: #C86F4A;
+  --color-charcoal: #292D2A;
+  --color-forest-light: #2d6350;
+
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-btn: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F7F3EA;
+  color: #292D2A;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #A8B8A0; border-radius: 3px; }
+
+:where(a, button):focus-visible {
+  outline: 3px solid #DCC9A3;
+  outline-offset: 3px;
+}
+
+.primary-button:hover {
+  background-color: #ad5d3c;
+}
+
+.nav-link,
+.mobile-nav-link {
+  color: #292D2A;
+  font-family: var(--font-sans);
+}
+
+.nav-link:hover,
+.mobile-nav-link:hover {
+  color: #234D3C;
+}
+
+.menu-button {
+  color: #234D3C;
+  border: 1px solid rgb(35 77 60 / 18%);
+}
+
+.menu-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-top: 1px solid transparent;
+  transition: max-height 220ms ease, visibility 220ms, border-color 220ms ease;
+}
+
+.mobile-menu-open {
+  max-height: 320px;
+  visibility: visible;
+  border-top-color: rgb(163 149 113 / 15%);
+}
+
+.room-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+}
+
+.room-cta-filled {
+  color: #F7F3EA;
+  background: #C86F4A;
+}
+
+.room-cta-filled:hover {
+  background: #ad5d3c;
+}
+
+.room-cta-outline {
+  color: #234D3C;
+  border: 1.5px solid #234D3C;
+}
+
+.room-cta-outline:hover {
+  color: #F7F3EA;
+  background: #234D3C;
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  opacity: 0;
+  transition: grid-template-rows 250ms ease, opacity 200ms ease;
+}
+
+.faq-answer > p {
+  min-height: 0;
+}
+
+.faq-answer-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.trust-item + .trust-item {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid rgb(168 184 160 / 26%);
+}
+
+.reveal-enabled [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-enabled [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-enabled .room-card-featured.is-revealed {
+  transform: translateY(-8px);
+}
+
+.reveal-enabled .reveal-group > [data-reveal]:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.reveal-enabled .reveal-group > [data-reveal]:nth-child(3) {
+  transition-delay: 200ms;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-hover {
+    transition: transform 250ms ease, box-shadow 250ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 12px 28px rgb(35 77 60 / 12%) !important;
+  }
+
+  .card-hover:hover .card-image {
+    transform: scale(1.015);
+  }
+
+  .room-card-featured:hover {
+    transform: translateY(-12px) scale(1.012);
+  }
+
+  .reveal-enabled [data-reveal].is-revealed.card-hover:hover {
+    transform: translateY(-4px) scale(1.012);
+  }
+
+  .reveal-enabled .room-card-featured.is-revealed:hover {
+    transform: translateY(-12px) scale(1.012);
+  }
+}
+
+@media (min-width: 768px) {
+  .trust-item + .trust-item {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+    border-left: 1px solid rgb(168 184 160 / 26%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-card-featured {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
